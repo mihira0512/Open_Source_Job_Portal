@@ -20,7 +20,9 @@ environ.Env.read_env(os.path.join(BASE_DIR, ".env"))
 
 env = environ.Env()
 
-SECRET_KEY = env("SECRET_KEY", default="@pzqp#x^+#(olu#wy(6=mi9&a8n+g&x#af#apn07@j=5oin=xb" if env("DEBUG", default=False) else None)
+# No key is committed: set SECRET_KEY in .env. In DEBUG a random key is generated per run.
+from django.core.management.utils import get_random_secret_key
+SECRET_KEY = env("SECRET_KEY", default=get_random_secret_key() if env("DEBUG", default=False) else None)
 if not SECRET_KEY:
     raise Exception("SECRET_KEY must be set in production environment")
 
